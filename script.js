@@ -21,69 +21,7 @@
       alt: "Millwall under 21 versus Charlton matchday photograph"
     }
   ];
-
-  // Featured photograph viewer
-  const viewer = document.getElementById("viewer");
-  const viewerImage = document.getElementById("viewer-image");
-  const viewerTitle = document.getElementById("viewer-title");
-  const closeViewerButton = document.getElementById("viewer-close");
-
-  let previousFocus = null;
-
-  if (viewer && viewerImage && viewerTitle && closeViewerButton) {
-    document.querySelectorAll(".game").forEach(card => {
-      card.addEventListener("click", event => {
-        const index = Number(card.dataset.game);
-        const project = projects[index];
-
-        if (!project) return;
-
-        event.preventDefault();
-
-        previousFocus = document.activeElement;
-
-        viewerImage.src = project.image;
-        viewerImage.alt = project.alt;
-        viewerTitle.textContent = project.title;
-
-        viewer.classList.add("open");
-        viewer.setAttribute("aria-hidden", "false");
-
-        document.body.style.overflow = "hidden";
-
-        closeViewerButton.focus();
-      });
-    });
-
-    const closeViewer = () => {
-      viewer.classList.remove("open");
-      viewer.setAttribute("aria-hidden", "true");
-
-      viewerImage.removeAttribute("src");
-
-      document.body.style.overflow = "";
-
-      if (previousFocus && typeof previousFocus.focus === "function") {
-        previousFocus.focus();
-      }
-    };
-
-    closeViewerButton.addEventListener("click", closeViewer);
-
-    viewer.addEventListener("click", event => {
-      if (event.target === viewer) {
-        closeViewer();
-      }
-    });
-
-    document.addEventListener("keydown", event => {
-      if (!viewer.classList.contains("open")) return;
-
-      if (event.key === "Escape") {
-        closeViewer();
-      }
-
-      // Keep keyboard focus inside the modal.
+     // Keep keyboard focus inside the modal.
       if (event.key === "Tab") {
         event.preventDefault();
         closeViewerButton.focus();
